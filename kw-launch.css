@@ -1,0 +1,98 @@
+/* Playlunia 1.0.40.11: a single, restrained launch choreography.
+   Web edition; transforms and opacity do the animated work. */
+#kw-launch-screen { display:none; }
+html.kw-boot-active #kw-launch-screen {
+  --logo-size:min(75vw,39vh,332px);
+  --shift-x:0px; --shift-y:-38px; --entrance-scale:.64;
+  display:block;position:fixed;inset:0;z-index:2147483646;
+  box-sizing:border-box;overflow:hidden;isolation:isolate;
+  background:#07132e;color:#f4f8ff;pointer-events:auto;touch-action:none;
+  font-family:system-ui,-apple-system,'Segoe UI',sans-serif;
+  opacity:1;transition:opacity 440ms cubic-bezier(.4,0,.2,1);
+}
+#kw-launch-screen::before,#kw-launch-screen::after {
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:0;
+  transition:opacity 620ms cubic-bezier(.2,.65,.25,1);
+}
+#kw-launch-screen::before {
+  z-index:-2;
+  background:radial-gradient(ellipse at 50% 45%,#17458a 0%,#102b62 27%,transparent 67%),radial-gradient(ellipse at 13% 14%,#37247766,transparent 48%),radial-gradient(ellipse at 92% 84%,#10577955,transparent 48%);
+}
+#kw-launch-screen::after {
+  z-index:-1;
+  background-image:radial-gradient(circle at 13% 17%,#fff 0 1px,transparent 2px),radial-gradient(circle at 84% 15%,#81e8ff 0 1.5px,transparent 3px),radial-gradient(circle at 68% 7%,#ffdc82 0 1px,transparent 2px),radial-gradient(circle at 21% 76%,#8fe7ff 0 1.5px,transparent 3px),radial-gradient(circle at 91% 67%,#fff 0 1px,transparent 2px),radial-gradient(circle at 7% 53%,#ffd677 0 1px,transparent 2px),radial-gradient(circle at 58% 89%,#b4d7ff 0 1px,transparent 2px),radial-gradient(circle at 34% 26%,#fff 0 .65px,transparent 1.6px),radial-gradient(circle at 73% 80%,#fff 0 .65px,transparent 1.6px),radial-gradient(circle at 22% 93%,#fff 0 .65px,transparent 1.6px),radial-gradient(circle at 90% 39%,#81e8ff 0 .8px,transparent 2px),radial-gradient(circle at 39% 9%,#fff 0 .8px,transparent 2px);
+}
+#kw-launch-screen .kw-boot-layout {position:absolute;inset:0;text-align:center;}
+#kw-launch-screen .kw-boot-art {
+  position:absolute;left:50%;top:50%;width:var(--logo-size);aspect-ratio:1;
+  transform:translate(-50%,-50%) scale(var(--entrance-scale));
+  transition:transform 570ms cubic-bezier(.22,.74,.24,1) 190ms;
+}
+#kw-launch-screen .kw-boot-art::before {
+  content:'';position:absolute;inset:-22%;z-index:-1;border-radius:50%;
+  background:radial-gradient(ellipse,#4c9aff88 0%,#307bff35 40%,transparent 72%);
+  opacity:0;transition:opacity 650ms ease-out 120ms;
+}
+#kw-launch-screen .kw-boot-art img {
+  display:block;position:relative;width:100%;height:100%;object-fit:contain;border-radius:23%;
+  opacity:0;transition:opacity 160ms ease-out;
+  box-shadow:0 12px 40px #020a2055;
+}
+#kw-launch-screen .kw-boot-art img.kw-boot-image-ready {opacity:1;}
+#kw-launch-screen .kw-boot-art-fallback {
+  position:absolute;inset:0;display:grid;place-content:center;line-height:.96;
+  font-weight:950;font-size:clamp(25px,9vw,54px);color:#ffd66e;
+  text-shadow:0 3px 0 #915e2d,0 0 24px #48baff88;opacity:0;
+  transition:opacity 160ms ease-out;
+}
+#kw-launch-screen.kw-boot-no-art .kw-boot-art-fallback {opacity:1;}
+#kw-launch-screen .kw-boot-copy {
+  position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));
+  top:calc(50% + var(--logo-size)/2 + var(--shift-y) + 20px);
+  display:flex;flex-direction:column;align-items:center;gap:12px;
+  opacity:0;transform:translateY(8px);
+  transition:opacity 360ms ease-out 280ms,transform 460ms cubic-bezier(.22,.74,.24,1) 240ms;
+}
+#kw-launch-screen .kw-boot-badge {color:#b4d9f9;font-size:11px;line-height:1.2;font-weight:750;letter-spacing:.18em;text-transform:uppercase;}
+#kw-launch-screen .kw-boot-badge span {color:#ffd56a;margin-right:5px;}
+#kw-launch-screen .kw-boot-tagline {margin:0;color:#f4f8ff;font-size:clamp(14px,3.8vw,19px);font-weight:750;line-height:1.45;}
+#kw-launch-screen .kw-boot-loading {display:flex;flex-direction:column;align-items:center;gap:8px;color:#b5cbe8;font-size:12px;line-height:1.4;}
+#kw-launch-screen .kw-boot-progress {width:clamp(72px,24vw,112px);height:3px;display:block;position:relative;overflow:hidden;border-radius:10px;background:#a5c9ff26;}
+#kw-launch-screen .kw-boot-progress i {display:block;width:45%;height:100%;border-radius:10px;background:linear-gradient(90deg,transparent,#87e2ff,#ffdf94,transparent);transform:translateX(-110%);}
+#kw-launch-screen.kw-boot-entered::before {opacity:1;}
+#kw-launch-screen.kw-boot-entered::after {opacity:.68;}
+#kw-launch-screen.kw-boot-entered .kw-boot-art {transform:translate(calc(-50% + var(--shift-x)),calc(-50% + var(--shift-y))) scale(1);}
+#kw-launch-screen.kw-boot-entered .kw-boot-art::before {opacity:1;}
+#kw-launch-screen.kw-boot-entered .kw-boot-copy {opacity:1;transform:translateY(0);}
+#kw-launch-screen.kw-boot-entered .kw-boot-progress i {animation:kwLaunchProgress 1.5s cubic-bezier(.4,0,.2,1) infinite;}
+@keyframes kwLaunchProgress {from{transform:translateX(-110%)}to{transform:translateX(235%)}}
+/* No second zoom or jump when the ready menu appears. Fade the entire splash,
+   while the menu gently settles into its existing final layout. */
+html.kw-boot-active #kw-launch-screen.kw-boot-exit {opacity:0;}
+#kw-launch-screen.kw-boot-exit .kw-boot-progress i {animation-play-state:paused;}
+html.kw-boot-active #app {pointer-events:none;}
+html.kw-boot-reveal #view {animation:kwLaunchMenu 440ms cubic-bezier(.22,.74,.24,1) both;}
+@keyframes kwLaunchMenu {from{transform:translateY(5px)}to{transform:translateY(0)}}
+@media (max-height:650px) and (orientation:portrait) {
+  html.kw-boot-active #kw-launch-screen {--logo-size:min(68vw,37vh,275px);--shift-y:-28px;}
+  #kw-launch-screen .kw-boot-copy {gap:8px;top:calc(50% + var(--logo-size)/2 + var(--shift-y) + 14px);}
+}
+@media (orientation:landscape) and (max-height:560px) {
+  html.kw-boot-active #kw-launch-screen {--logo-size:min(57vh,36vw,280px);--shift-x:clamp(-210px,-21vw,-105px);--shift-y:0px;--entrance-scale:.83;}
+  #kw-launch-screen .kw-boot-copy {left:52%;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(calc(-50% + 6px));gap:10px;}
+  #kw-launch-screen.kw-boot-entered .kw-boot-copy {transform:translateY(-50%);}
+  #kw-launch-screen .kw-boot-tagline {font-size:clamp(13px,2.1vw,18px);}
+}
+html.kw-boot-reduced #kw-launch-screen,html.kw-boot-reduced #kw-launch-screen *,html.kw-boot-reduced #kw-launch-screen::before,html.kw-boot-reduced #kw-launch-screen::after,html.kw-boot-reduced #kw-launch-screen *::before {animation:none!important;transition:none!important;}
+@media(prefers-reduced-motion:reduce){
+  html.kw-boot-active #kw-launch-screen,html.kw-boot-active #kw-launch-screen *,#kw-launch-screen::before,#kw-launch-screen::after,#kw-launch-screen *::before,html.kw-boot-reveal #view {animation:none!important;transition:none!important;}
+}
+
+/* Keep the visual symbol identical across the native icon and web splash.
+   Reveal the wordmark separately so the launcher mark stays readable at 48dp. */
+#kw-launch-screen .kw-boot-art-fallback{font-size:clamp(20px,7vw,42px);letter-spacing:-.04em;}
+#kw-launch-screen .kw-boot-wordmark{font-size:clamp(32px,9vw,58px);font-weight:950;letter-spacing:-.055em;line-height:1.04;color:#f4faff;text-shadow:0 3px 20px #0005;}
+#kw-launch-screen .kw-boot-wordmark span{color:#91ecff;}
+#kw-launch-screen .kw-boot-copy{gap:9px;}
+@media(max-height:650px) and (orientation:portrait){#kw-launch-screen .kw-boot-copy{gap:6px;}#kw-launch-screen .kw-boot-wordmark{font-size:clamp(28px,8vw,40px);}}
+@media(orientation:landscape) and (max-height:560px){#kw-launch-screen .kw-boot-wordmark{font-size:clamp(30px,5vw,50px);}}
