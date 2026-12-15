@@ -1,4 +1,4 @@
-# Playlunia v1.0.40.11 – GitHub Pages
+# Playlunia v1.0.40.12 – GitHub Pages
 
 **Izdanje:** `web-full`  
 **Predviđeni repozitorij:** `kids-world`  
@@ -11,7 +11,7 @@ Kompletno samostalno web-izdanje (HTML, CSS, JS, slike, zvukovi, PWA i offline r
 2. Raspakiraj ZIP u praznu lokalnu mapu. `index.html`, `sw.js`, `art/`, `audio/`, `icons/` i `.nojekyll` moraju biti neposredno u korijenu repozitorija, a ne unutar `www/` ili dodatne podmape.
 3. Zamijeni datoteke web-izdanja u repozitoriju i ukloni zastarjele datoteke stare distribucije. Ne briši `.git` ili vlastite GitHub postavke; ne briši `.nojekyll`. Commit i push u `main` (ili granu koju koristi postojeći Pages).
 4. Settings → Pages: postojeći izvor objave, primjerice Deploy from a branch, `main`, `/ (root)`. U Actions provjeri uspješnu objavu. Otvori postojeću Pages adresu.
-5. U aplikaciji provjeri verziju v1.0.40.11, katalog i jezik. Ako je stari service worker još aktivan, koristi ponuđeno ažuriranje offline izdanja ili zatvori sve kartice te aplikacije i ponovno otvori. Ne briši podatke preglednika prije izvoza kopije.
+5. U aplikaciji provjeri verziju v1.0.40.12, katalog i jezik. Ako je stari service worker još aktivan, koristi ponuđeno ažuriranje offline izdanja ili zatvori sve kartice te aplikacije i ponovno otvori. Ne briši podatke preglednika prije izvoza kopije.
 6. Nakon pripreme offline resursa provjeri ponovno pokretanje bez internetske veze.
 
 ## Važna ograničenja

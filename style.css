@@ -1222,7 +1222,7 @@ body.kw-reduced :is(.kw-water-flow,.kw-beam-pulse,.kw-mastery-visual.solved){ani
 @media (min-width:720px){.kw-reset-actions{grid-template-columns:repeat(2,minmax(0,1fr));}.kw-reset-actions #kwResetConfirm{grid-column:1/-1;}}
 @media(max-height:500px) and (orientation:landscape){.kw-pause-card{max-height:calc(100dvh - 26px);overflow-y:auto;}}
 
-/* Playlunia 1.0.40.11 - identity only; game layouts and artwork retained. */
+/* Playlunia 1.0.40.12 - identity only; game layouts and artwork retained. */
 .brand .brand-mark{background:#101c43;box-shadow:0 0 16px #68b7ff26;border-radius:13px;overflow:hidden;padding:0;border:1px solid #68cfff45;}
 .brand .brand-mark img{width:100%;height:100%;object-fit:cover;display:block;}
 .brand .pl-brand-text{min-width:0;}
@@ -1234,3 +1234,19 @@ body.kw-reduced :is(.kw-water-flow,.kw-beam-pulse,.kw-mastery-visual.solved){ani
 /* Playlunia full web: no commercial availability filter. */
 @media (min-width:761px){.kw-browser-fields{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}}
 @media (max-width:760px){.kw-browser-fields{grid-template-columns:minmax(0,1fr) auto}.kw-browser-fields #kwClearGames{grid-column:auto}}
+
+/* Playlunia signature artwork: readable branding at small sizes, full illustration on home. */
+.brand .brand-mark{width:43px;height:43px;border-radius:11px;border-color:#50dfff70;box-shadow:0 0 13px #1ccfff35;}
+.brand .pl-wordmark{color:#ffdc63;text-shadow:0 1px 5px #06152a;}
+.brand .brand-accent,.mobile-logo .brand-accent{color:#d8f4ff;}
+.mobile-logo{color:#ffdc63;font-weight:900;white-space:nowrap;}
+.mobile-logo img{width:26px;height:26px;vertical-align:-8px;margin-right:3px;border-radius:7px;box-shadow:none;}
+@media(max-width:440px){.mobile-logo img{width:23px;height:23px;vertical-align:-7px;margin-right:2px;}}
+@media(max-width:360px){.mobile-logo img{width:19px;height:19px;vertical-align:-5px;margin-right:1px;}.mobile-logo{font-size:12px;}}
+.hero.pl-signature-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto);align-items:center;gap:clamp(16px,3vw,34px);padding:22px 28px;background:radial-gradient(ellipse at 82% 45%,#294d9b 0%,#182951 43%,#152044 75%);isolation:isolate;}
+.hero.pl-signature-hero::after{display:none;}
+.hero.pl-signature-hero>div:first-child{max-width:none;min-width:0;}
+.hero.pl-signature-hero .pl-home-logo{display:block;width:clamp(170px,25vw,264px);max-width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:22%;box-shadow:0 10px 24px #020b2455;justify-self:center;}
+@media(max-width:1050px) and (min-width:761px){.hero.pl-signature-hero{padding:18px 22px;gap:16px;}.hero.pl-signature-hero .pl-home-logo{width:clamp(158px,22vw,220px);}}
+@media(max-width:760px){.hero.pl-signature-hero{grid-template-columns:minmax(0,1fr);gap:13px;text-align:center;padding:16px 16px 20px;}.hero.pl-signature-hero .pl-home-logo{grid-row:1;width:min(51vw,208px);}.hero.pl-signature-hero>div:first-child{grid-row:2;}.hero.pl-signature-hero h1{font-size:clamp(25px,7vw,32px);line-height:1.04;}.hero.pl-signature-hero p{margin-inline:auto;max-width:360px;}.hero.pl-signature-hero .primary{margin-top:12px;}}
+@media(max-width:760px) and (orientation:landscape){.hero.pl-signature-hero{grid-template-columns:minmax(0,1fr) auto;text-align:left;}.hero.pl-signature-hero>div:first-child{grid-row:1;}.hero.pl-signature-hero .pl-home-logo{grid-row:1;width:min(33vw,180px);}.hero.pl-signature-hero p{margin-inline:0;}}

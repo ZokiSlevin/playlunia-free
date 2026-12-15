@@ -84,7 +84,7 @@
     image.src=image.dataset.src;if(image.complete&&image.naturalWidth)loaded();
     later(()=>{if(!artReady)artworkReady(false);},310);
   }else artworkReady(false);
-  const hero=new Image();hero.onload=()=>{heroReady=true;};hero.onerror=()=>{heroReady=true;};hero.src='art/hero.webp';
+  const hero=new Image();hero.onload=()=>{heroReady=true;};hero.onerror=()=>{heroReady=true;};hero.src='art/kw-launch-art.webp';
   screen.addEventListener('transitionend',onTransition);motion?.addEventListener?.('change',onMotion);
   document.addEventListener('visibilitychange',onVisibility);window.addEventListener('pageshow',onPageShow);
   later(remove,MAX_MS);

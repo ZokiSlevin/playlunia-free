@@ -1,4 +1,4 @@
-/* Playlunia 1.0.40.11: a single, restrained launch choreography.
+/* Playlunia 1.0.40.12: a single, restrained launch choreography.
    Web edition; transforms and opacity do the animated work. */
 #kw-launch-screen { display:none; }
 html.kw-boot-active #kw-launch-screen {
@@ -96,3 +96,10 @@ html.kw-boot-reduced #kw-launch-screen,html.kw-boot-reduced #kw-launch-screen *,
 #kw-launch-screen .kw-boot-copy{gap:9px;}
 @media(max-height:650px) and (orientation:portrait){#kw-launch-screen .kw-boot-copy{gap:6px;}#kw-launch-screen .kw-boot-wordmark{font-size:clamp(28px,8vw,40px);}}
 @media(orientation:landscape) and (max-height:560px){#kw-launch-screen .kw-boot-wordmark{font-size:clamp(30px,5vw,50px);}}
+
+/* Full signature art already includes the Playlunia name; do not repeat it below. */
+html.kw-boot-active #kw-launch-screen{--logo-size:min(85vw,43vh,380px);--shift-y:-36px;}
+#kw-launch-screen .kw-boot-art img{border-radius:22%;}
+#kw-launch-screen .kw-boot-copy{gap:10px;}
+@media(max-height:650px) and (orientation:portrait){html.kw-boot-active #kw-launch-screen{--logo-size:min(80vw,40vh,280px);--shift-y:-26px;}}
+@media(orientation:landscape) and (max-height:560px){html.kw-boot-active #kw-launch-screen{--logo-size:min(70vh,40vw,320px);--shift-x:clamp(-210px,-21vw,-105px);--shift-y:0px;}.kw-boot-copy{gap:10px;}}
